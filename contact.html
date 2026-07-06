@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arborex · Contact · Cedar Whisper</title>
+  <!-- unique typography: IBM Plex Serif + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #faf7f0;
+      color: #1f2a1e;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.7;
+      padding: 0 1.2rem;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.8rem 0 3rem;
+    }
+
+    :root {
+      --cedar: #2f4b3c;
+      --moss: #4a6b4f;
+      --clay: #b67b6b;
+      --sand: #e7dccc;
+      --ink: #1f2a1e;
+      --paper: #faf7f0;
+    }
+
+    /* header & nav */
+    .site-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0 2rem;
+      border-bottom: 3px solid var(--sand);
+      margin-bottom: 2.5rem;
+    }
+
+    .brand {
+      font-family: 'IBM Plex Serif', serif;
+      font-size: 1.9rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--cedar);
+    }
+    .brand span {
+      color: var(--clay);
+      font-weight: 400;
+      font-style: italic;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--ink);
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink);
+      border-bottom: 2px solid transparent;
+      padding-bottom: 4px;
+      transition: 0.2s;
+    }
+    .nav-links a:hover {
+      border-bottom-color: var(--clay);
+      color: var(--cedar);
+    }
+
+    /* section titles */
+    .section-title {
+      font-family: 'IBM Plex Serif', serif;
+      font-size: 2.1rem;
+      font-weight: 600;
+      margin: 2.8rem 0 1.2rem;
+      color: var(--cedar);
+      letter-spacing: -0.01em;
+      border-left: 8px solid var(--clay);
+      padding-left: 1.2rem;
+    }
+
+    .section-sub {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--clay);
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    /* contact hero */
+    .contact-hero {
+      background: var(--cedar);
+      color: white;
+      padding: 2.8rem 3.2rem;
+      border-radius: 28px 28px 28px 4px;
+      margin-bottom: 3rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 12px 24px -12px rgba(47, 75, 60, 0.3);
+    }
+    .contact-hero-content {
+      flex: 2 1 280px;
+    }
+    .contact-hero-content h1 {
+      font-family: 'IBM Plex Serif', serif;
+      font-size: 2.9rem;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+    .contact-hero-content p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      max-width: 550px;
+    }
+    .contact-hero-icon {
+      flex: 0 0 120px;
+      height: 120px;
+      background: #5d7e5a;
+      border-radius: 60px 20px 60px 20px;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100"><path d="M20 70 L40 40 L55 55 L70 30 L80 50 L60 80 L40 70 L30 85 L20 70Z" fill="%23d9c9b0" opacity="0.5"/><circle cx="35" cy="50" r="8" fill="%23b67b6b" opacity="0.6"/><circle cx="70" cy="40" r="6" fill="%23e7dccc" opacity="0.6"/></svg>');
+      background-size: cover;
+      background-blend-mode: overlay;
+      background-color: #3b5c44;
+    }
+
+    /* contact grid */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      margin: 2rem 0 3rem;
+    }
+    @media (max-width: 720px) {
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+
+    .contact-card {
+      background: white;
+      padding: 2rem 2rem 2.2rem;
+      border-radius: 24px 8px 24px 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02), 0 0 0 1px #eee8dd;
+    }
+    .contact-card h3 {
+      font-family: 'IBM Plex Serif', serif;
+      font-weight: 600;
+      font-size: 1.4rem;
+      color: var(--cedar);
+      margin-bottom: 1.2rem;
+      border-bottom: 2px solid var(--sand);
+      padding-bottom: 0.5rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+    .contact-item svg {
+      flex-shrink: 0;
+    }
+    .contact-item a {
+      color: var(--cedar);
+      text-decoration: none;
+      border-bottom: 1px dotted transparent;
+      transition: 0.15s;
+    }
+    .contact-item a:hover {
+      border-bottom-color: var(--clay);
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem 1.8rem;
+      margin-top: 0.6rem;
+    }
+    .social-links a {
+      color: var(--cedar);
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 2px;
+      transition: 0.15s;
+    }
+    .social-links a:hover {
+      border-bottom-color: var(--clay);
+      color: var(--moss);
+    }
+
+    /* form */
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--cedar);
+      margin-bottom: 0.2rem;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      border: 1px solid #d6cdbe;
+      border-radius: 30px;
+      background: white;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      transition: 0.15s;
+    }
+    .form-group textarea {
+      border-radius: 24px;
+      min-height: 120px;
+      resize: vertical;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--clay);
+      box-shadow: 0 0 0 3px rgba(182, 123, 107, 0.15);
+    }
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .form-row .form-group {
+      flex: 1 1 180px;
+    }
+    .btn-submit {
+      background: var(--cedar);
+      border: none;
+      color: white;
+      padding: 0.8rem 2.2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      font-family: 'Inter', sans-serif;
+      margin-top: 0.2rem;
+    }
+    .btn-submit:hover {
+      background: #3f604b;
+      box-shadow: 0 6px 14px rgba(47, 75, 60, 0.25);
+    }
+
+    .note {
+      font-size: 0.9rem;
+      color: #4b5f4a;
+      margin-top: 0.8rem;
+      font-style: italic;
+    }
+
+    /* extra: map / hours */
+    .info-block {
+      background: #efe9dd;
+      padding: 1.8rem 2rem;
+      border-radius: 24px 6px 24px 6px;
+      margin: 2rem 0 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+    .info-block div {
+      flex: 1 1 140px;
+    }
+    .info-block h4 {
+      font-family: 'IBM Plex Serif', serif;
+      color: var(--cedar);
+      font-size: 1.1rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .footer {
+      border-top: 2px solid #e4dace;
+      margin-top: 3rem;
+      padding: 2.2rem 0 0.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      color: #3b4d3a;
+    }
+
+    /* responsive */
+    @media (max-width: 720px) {
+      .contact-hero { padding: 2rem 1.8rem; }
+      .contact-hero-content h1 { font-size: 2.2rem; }
+      .site-header { flex-direction: column; align-items: start; gap: 0.6rem; }
+      .nav-links { gap: 1.2rem; }
+    }
+    @media (max-width: 480px) {
+      .contact-hero-icon { flex-basis: 80px; height: 80px; }
+      .info-block { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- header (identical to original) -->
+  <header class="site-header">
+    <div class="brand">Arborex <span>· Cedar Whisper</span></div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" style="border-bottom-color: var(--clay);">Contact</a>
+      <a href="terms.html">Terms Of Privacy</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="cookies.html">Cookies Policy</a>
+    </div>
+  </header>
+
+  <!-- contact hero -->
+  <section class="contact-hero">
+    <div class="contact-hero-content">
+      <h1>Let’s grow together</h1>
+      <p>Reach out for garden consulting, speaking, or just to share a quiet observation from your patch of soil.</p>
+    </div>
+    <div class="contact-hero-icon" aria-label="contact illustration: cedar and soil"></div>
+  </section>
+
+  <!-- main contact grid -->
+  <div class="contact-grid">
+    <!-- left: contact details -->
+    <div class="contact-card">
+      <h3>Reach us</h3>
+      <div class="contact-item">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2f4b3c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <span><a href="mailto:hello@arborex.garden">hello@arborex.garden</a></span>
+      </div>
+      <div class="contact-item">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2f4b3c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.8 12.8 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.8 12.8 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span><a href="tel:+15551234567">+1 (555) 123-4567</a></span>
+      </div>
+      <div class="contact-item">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2f4b3c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>Arborex Garden · 42 Cedar Lane, Woodbury, VT</span>
+      </div>
+      <div style="margin-top: 1.5rem;">
+        <div class="section-sub" style="margin-bottom: 0.2rem;">online</div>
+        <div class="social-links">
+          <a href="#">Mastodon</a>
+          <a href="#">Bluesky</a>
+          <a href="#">Instagram</a>
+          <a href="#">YouTube</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- right: contact form -->
+    <div class="contact-card">
+      <h3>Send a note</h3>
+      <form>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" placeholder="Your name" />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="you@domain.com" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" placeholder="What’s this about?" />
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" placeholder="Tell us about your garden, a question, or an idea..."></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Send message</button>
+        <div class="note">We reply within 2–3 days. No spam, ever.</div>
+      </form>
+    </div>
+  </div>
+
+  <!-- extra info: hours & response -->
+  <div class="info-block">
+    <div>
+      <h4>🌿 Correspondence</h4>
+      <p style="font-size:0.95rem;">Letters & postcards welcome.<br />We reply by mail, too.</p>
+    </div>
+    <div>
+      <h4>🕊️ Response time</h4>
+      <p style="font-size:0.95rem;">Usually within 48 hours.<br />Slower during planting season.</p>
+    </div>
+    <div>
+      <h4>📬 Press & media</h4>
+      <p style="font-size:0.95rem;">For interviews or review copies,<br />email <a href="mailto:press@arborex.garden" style="color:var(--cedar);">press@arborex.garden</a></p>
+    </div>
+  </div>
+
+  <!-- subtle return to home / footer -->
+  <footer class="footer">
+    <div>© 2026 Arborex · Cedar Whisper</div>
+    <div style="display: flex; gap: 1.5rem;">
+      <a href="about.html" style="color: var(--cedar); text-decoration: none;">About</a>
+      <a href="contact.html" style="color: var(--cedar); text-decoration: none;">Contact</a>
+      <a href="#" style="color: var(--cedar); text-decoration: none;">RSS</a>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

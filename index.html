@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arborex · Cedar Whisper · gardening authority</title>
+  <!-- unique typography: IBM Plex Serif + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #faf7f0;  /* warm off-white, unique base */
+      color: #1f2a1e;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.7;
+      padding: 0 1.2rem;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.8rem 0 3rem;
+    }
+
+    /* ---- branding / unique palette: moss+cedar+clay ---- */
+    :root {
+      --cedar: #2f4b3c;
+      --moss: #4a6b4f;
+      --clay: #b67b6b;
+      --sand: #e7dccc;
+      --ink: #1f2a1e;
+      --paper: #faf7f0;
+    }
+
+    /* header & nav */
+    .site-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0 2rem;
+      border-bottom: 3px solid var(--sand);
+      margin-bottom: 2.5rem;
+    }
+
+    .brand {
+      font-family: 'IBM Plex Serif', serif;
+      font-size: 1.9rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--cedar);
+    }
+    .brand span {
+      color: var(--clay);
+      font-weight: 400;
+      font-style: italic;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink);
+      border-bottom: 2px solid transparent;
+      padding-bottom: 4px;
+      transition: 0.2s;
+    }
+    .nav-links a:hover {
+      border-bottom-color: var(--clay);
+      color: var(--cedar);
+    }
+
+    /* hero */
+    .hero {
+      background: var(--cedar);
+      color: white;
+      padding: 2.8rem 3.2rem;
+      border-radius: 28px 28px 28px 4px;
+      margin-bottom: 3.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 12px 24px -12px rgba(47, 75, 60, 0.3);
+    }
+    .hero-content {
+      flex: 2 1 300px;
+    }
+    .hero-content h1 {
+      font-family: 'IBM Plex Serif', serif;
+      font-size: 2.9rem;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+    .hero-content p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      max-width: 550px;
+      margin-bottom: 1.5rem;
+    }
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1rem;
+    }
+    .hero-tags span {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 0.25rem 1rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .hero-img {
+      flex: 0 0 130px;
+      height: 130px;
+      background: #5d7e5a;
+      border-radius: 60px 20px 60px 20px;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100"><path d="M20 70 L40 40 L55 55 L70 30 L80 50 L60 80 L40 70 L30 85 L20 70Z" fill="%23d9c9b0" opacity="0.5"/><circle cx="35" cy="50" r="8" fill="%23b67b6b" opacity="0.6"/><circle cx="70" cy="40" r="6" fill="%23e7dccc" opacity="0.6"/></svg>');
+      background-size: cover;
+      background-blend-mode: overlay;
+      background-color: #3b5c44;
+    }
+
+    /* section titles */
+    .section-title {
+      font-family: 'IBM Plex Serif', serif;
+      font-size: 2.1rem;
+      font-weight: 600;
+      margin: 2.8rem 0 1.2rem;
+      color: var(--cedar);
+      letter-spacing: -0.01em;
+      border-left: 8px solid var(--clay);
+      padding-left: 1.2rem;
+    }
+
+    .section-sub {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--clay);
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    /* card grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 2rem;
+      margin: 1.5rem 0 2rem;
+    }
+
+    .card {
+      background: white;
+      padding: 1.8rem 1.6rem;
+      border-radius: 24px 8px 24px 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02), 0 0 0 1px #eee8dd;
+      transition: 0.2s;
+    }
+    .card:hover {
+      box-shadow: 0 12px 28px -10px rgba(47, 75, 60, 0.12), 0 0 0 1px #cfc3b0;
+    }
+    .card h3 {
+      font-family: 'IBM Plex Serif', serif;
+      font-weight: 600;
+      font-size: 1.3rem;
+      margin-bottom: 0.4rem;
+      color: var(--cedar);
+    }
+    .card h4 {
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--moss);
+      margin: 0.3rem 0 0.2rem;
+    }
+    .card p {
+      font-size: 0.95rem;
+      color: #2f3d2e;
+    }
+    .card .meta {
+      font-size: 0.8rem;
+      color: #7a8a77;
+      margin-top: 0.6rem;
+      border-top: 1px solid #f0ebe0;
+      padding-top: 0.6rem;
+    }
+    .card .badge {
+      display: inline-block;
+      background: var(--sand);
+      padding: 0.1rem 0.8rem;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--cedar);
+      margin-bottom: 0.5rem;
+    }
+
+    /* featured article (big card) */
+    .featured-card {
+      background: white;
+      border-radius: 28px 8px 28px 8px;
+      padding: 2.2rem 2.5rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.02), 0 0 0 1px #e3d9cc;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin: 1rem 0 2rem;
+    }
+    .featured-card .text {
+      flex: 2 1 280px;
+    }
+    .featured-card .img {
+      flex: 0 0 140px;
+      height: 120px;
+      background: #6b7f62;
+      border-radius: 40px 8px 40px 8px;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" width="120" height="80"><path d="M10 50 L30 25 L50 40 L70 15 L90 45 L110 20 L100 55 L70 70 L40 55 L20 70 L10 50Z" fill="%23d4c9b4" opacity="0.5"/><circle cx="45" cy="35" r="12" fill="%23b67b6b" opacity="0.4"/><rect x="80" y="30" width="18" height="18" fill="%23e7dccc" opacity="0.4"/></svg>');
+      background-size: cover;
+      background-color: #4c6448;
+    }
+    .featured-card .img2 {
+      flex: 0 0 120px;
+      height: 120px;
+      background: #5e6f55;
+      border-radius: 20px 60px 20px 60px;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 80" width="100" height="80"><circle cx="40" cy="30" r="12" fill="%23b67b6b" opacity="0.3"/><circle cx="70" cy="25" r="8" fill="%23d9c9b0" opacity="0.4"/><path d="M20 65 L45 35 L65 50 L85 30 L95 55 L70 70 L45 60 L30 75 L20 65Z" fill="%23c5b6a0" opacity="0.3"/></svg>');
+      background-size: cover;
+      background-color: #4f614a;
+    }
+
+    .featured-card h2 {
+      font-family: 'IBM Plex Serif', serif;
+      font-weight: 600;
+      font-size: 1.8rem;
+      color: var(--cedar);
+      margin-bottom: 0.5rem;
+    }
+    .featured-card .excerpt {
+      font-size: 1rem;
+      color: #2f402f;
+      max-width: 600px;
+    }
+
+    /* list / resource */
+    .resource-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem 2.5rem;
+      background: #efe9dd;
+      padding: 1.8rem 2rem;
+      border-radius: 24px 6px 24px 6px;
+      margin: 1.5rem 0;
+    }
+    .resource-list li {
+      list-style: none;
+      font-weight: 500;
+    }
+    .resource-list a {
+      color: var(--cedar);
+      text-decoration: none;
+      border-bottom: 1px dotted var(--clay);
+    }
+
+    /* FAQ */
+    .faq-item {
+      border-bottom: 1px solid #ddd6c9;
+      padding: 1.2rem 0;
+    }
+    .faq-item h4 {
+      font-weight: 600;
+      color: var(--cedar);
+      font-size: 1.1rem;
+      margin-bottom: 0.2rem;
+    }
+    .faq-item p {
+      color: #324232;
+      font-size: 0.98rem;
+    }
+
+    /* newsletter */
+    .newsletter {
+      background: var(--sand);
+      padding: 2.4rem 2.8rem;
+      border-radius: 40px 8px 40px 8px;
+      margin: 3rem 0 2rem;
+      text-align: center;
+    }
+    .newsletter h3 {
+      font-family: 'IBM Plex Serif', serif;
+      font-size: 1.8rem;
+      color: var(--cedar);
+    }
+    .newsletter p {
+      margin: 0.5rem 0 1.2rem;
+      color: #2f402f;
+    }
+    .newsletter input {
+      padding: 0.7rem 1rem;
+      border: 1px solid #c6b8a6;
+      border-radius: 60px;
+      width: 260px;
+      max-width: 80%;
+      background: white;
+      font-size: 0.95rem;
+    }
+    .newsletter button {
+      background: var(--cedar);
+      border: none;
+      color: white;
+      padding: 0.7rem 1.6rem;
+      border-radius: 60px;
+      font-weight: 600;
+      margin-left: 0.4rem;
+      cursor: pointer;
+    }
+
+    /* footer */
+    .footer {
+      border-top: 2px solid #e4dace;
+      margin-top: 3rem;
+      padding: 2.2rem 0 0.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      color: #3b4d3a;
+    }
+
+    /* utilities */
+    .mt-1 { margin-top: 1rem; }
+    .mb-2 { margin-bottom: 2rem; }
+    .text-small { font-size: 0.85rem; color: #4b5f4a; }
+
+    /* responsive */
+    @media (max-width: 720px) {
+      .hero { padding: 2rem 1.8rem; }
+      .hero-content h1 { font-size: 2.2rem; }
+      .site-header { flex-direction: column; align-items: start; gap: 0.6rem; }
+      .nav-links { gap: 1.2rem; flex-wrap: wrap; }
+      .featured-card { padding: 1.5rem; }
+      .card-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .card-grid { grid-template-columns: 1fr; }
+      .hero-img { flex-basis: 80px; height: 80px; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- header -->
+  <header class="site-header">
+    <div class="brand">Arborex <span>· Cedar Whisper</span></div>
+    <div class="nav-links">
+     <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="terms.html">Terms Of Privacy</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+					<li><a href="cookies.html">Cookies Policy</a></li>
+    </div>
+  </header>
+
+  <!-- hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Gardening as a quiet craft</h1>
+      <p>Deep soil, slow growth, and the wisdom of perennials. Arborex is a library for gardeners who read, observe, and tend.</p>
+      <div class="hero-tags">
+        <span>🌱 soil health</span>
+        <span>🌿 permaculture</span>
+        <span>🌳 heritage trees</span>
+        <span>🍅 kitchen gardens</span>
+      </div>
+    </div>
+    <div class="hero-img" aria-label="hero illustration: cedar and soil"></div>
+  </section>
+
+  <!-- featured article -->
+  <div class="featured-card">
+    <div class="text">
+      <span class="badge">featured essay</span>
+      <h2>On the patience of oaks</h2>
+      <p class="excerpt">A walk through the old woodlot, where years are measured in rings and the quiet work of mycorrhizal networks. Reflections on soil, succession, and the gardener’s long view.</p>
+      <div class="meta" style="margin-top:0.8rem;">📖 12 min read · 4 case studies</div>
+    </div>
+    <div class="img" role="img" aria-label="oak tree illustration"></div>
+  </div>
+
+  <!-- section: beginner guides -->
+  <div class="section-sub">start here</div>
+  <h2 class="section-title">Beginner guides</h2>
+  <div class="card-grid">
+    <div class="card"><span class="badge">guide</span><h3>No-dig beds</h3><p>Build rich, living soil without turning a spade. Step-by-step with compost and cardboard.</p><div class="meta">📘 5 chapters</div></div>
+    <div class="card"><span class="badge">guide</span><h3>Perennial planting</h3><p>Choose plants that return each year with deeper roots and less fuss. Asparagus, rhubarb, and more.</p><div class="meta">🌿 8 perennials</div></div>
+    <div class="card"><span class="badge">guide</span><h3>Water-wise strategies</h3><p>Ollas, swales, and deep mulching. Save water while growing resilient gardens.</p><div class="meta">💧 7 techniques</div></div>
+  </div>
+
+  <!-- expert resources -->
+  <div class="section-sub">deep dives</div>
+  <h2 class="section-title">Expert resources</h2>
+  <div class="card-grid">
+    <div class="card"><span class="badge">research</span><h4>Fungal networks</h4><p>How mycelium supports plant health and nutrient exchange. New findings from forest ecology.</p></div>
+    <div class="card"><span class="badge">research</span><h4>Seed saving</h4><p>Preserve heirloom genetics and adapt varieties to your microclimate. Practical protocols.</p></div>
+    <div class="card"><span class="badge">research</span><h4>Compost biology</h4><p>Beyond greens and browns — understanding the microbiome of healthy compost.</p></div>
+  </div>
+
+  <!-- categories + trending -->
+  <div style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between; margin: 2.5rem 0 1rem;">
+    <div style="flex: 1 1 200px;">
+      <div class="section-sub">categories</div>
+      <h3 style="font-family: 'IBM Plex Serif', serif; color: var(--cedar); margin: 0.2rem 0 0.8rem;">Popular topics</h3>
+      <ul style="list-style: none; line-height: 2.2;">
+        <li>🌲 Woodland gardening</li>
+        <li>🍂 Edible perennials</li>
+        <li>🌾 Soil building</li>
+        <li>🐝 Pollinator habitats</li>
+        <li>🌿 Herbal medicine</li>
+      </ul>
+    </div>
+    <div style="flex: 2 1 300px;">
+      <div class="section-sub">trending now</div>
+      <h3 style="font-family: 'IBM Plex Serif', serif; color: var(--cedar); margin: 0.2rem 0 0.8rem;">Most read this month</h3>
+      <ul style="list-style: none; line-height: 2.2;">
+        <li>📌 The art of coppicing</li>
+        <li>📌 Three sisters companion planting</li>
+        <li>📌 Making leaf mould</li>
+        <li>📌 Winter sowing basics</li>
+        <li>📌 Garden journaling</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- latest articles & in-depth tutorials -->
+  <div class="section-sub">latest</div>
+  <h2 class="section-title">Fresh from the garden</h2>
+  <div class="card-grid">
+    <div class="card"><span class="badge">article</span><h3>Late summer pruning</h3><p>Restore vigour to fruit trees and shrubs. When to cut, what to leave.</p><div class="meta">Aug 2026</div></div>
+    <div class="card"><span class="badge">tutorial</span><h3>Build a cold frame</h3><p>Extend your season with a simple cedar frame. Plans and measurements.</p><div class="meta">🛠️ step-by-step</div></div>
+    <div class="card"><span class="badge">tutorial</span><h3>Grafting workshop</h3><p>Whip and tongue grafting for apples. Rootstock selection and aftercare.</p><div class="meta">🌳 4 videos</div></div>
+    <div class="card"><span class="badge">article</span><h3>Weeds as indicators</h3><p>What nettles, dock, and chicory tell you about your soil.</p><div class="meta">🔍 8 species</div></div>
+  </div>
+
+  <!-- resource hub + infographic (optional) -->
+  <div class="resource-list">
+    <li>📚 <a href="#">Complete plant index</a></li>
+    <li>🧪 <a href="#">Soil testing guide</a></li>
+    <li>📅 <a href="#">Seasonal calendar</a></li>
+    <li>🛠️ <a href="#">Tool care</a></li>
+    <li>🌱 <a href="#">Seed starting chart</a></li>
+  </div>
+
+  <!-- FAQ -->
+  <div class="section-sub">common questions</div>
+  <h2 class="section-title">Frequently asked</h2>
+  <div class="faq-item"><h4>How do I improve heavy clay soil?</h4><p>Add organic matter (compost, aged manure) and use green manures. Avoid working wet soil. Raised beds help.</p></div>
+  <div class="faq-item"><h4>What’s the best mulch for trees?</h4><p>Wood chips or bark, applied in a ring, 3-4 inches deep. Keep away from trunk to prevent rot.</p></div>
+  <div class="faq-item"><h4>When to plant garlic?</h4><p>In temperate regions, plant garlic cloves in autumn (October–November) for summer harvest.</p></div>
+  <div class="faq-item"><h4>How often to water perennials?</h4><p>Deeply and infrequently — once a week during dry spells. Established perennials are drought-tolerant.</p></div>
+
+  <!-- newsletter -->
+  <div class="newsletter">
+    <h3>Letters from the soil</h3>
+    <p>Monthly notes, reading lists, and quiet observations. No spam, just slow wisdom.</p>
+    <form>
+      <input type="email" placeholder="your email" aria-label="email">
+      <button type="submit">Subscribe</button>
+    </form>
+    <div style="font-size:0.8rem; margin-top:0.7rem; opacity:0.7;">Unsubscribe anytime · we respect your inbox</div>
+  </div>
+
+  <!-- footer -->
+  <footer class="footer">
+    <div>© 2026 Arborex · Cedar Whisper</div>
+    <div style="display: flex; gap: 1.5rem;">
+      <a href="#" style="color: var(--cedar); text-decoration: none;">About</a>
+      <a href="#" style="color: var(--cedar); text-decoration: none;">Contact</a>
+      <a href="#" style="color: var(--cedar); text-decoration: none;">RSS</a>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
